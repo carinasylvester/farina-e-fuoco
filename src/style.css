@@ -382,6 +382,7 @@ h3 {
   font-weight: 450;
 }
 .row strong {
+  align-self: center;
   margin-left: auto;
 }
 .plus {

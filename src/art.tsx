@@ -108,47 +108,128 @@ export function MapArt() {
     <svg
       viewBox="0 0 500 340"
       role="img"
-      aria-label="Illustrated map of Williamsburg near Bedford Avenue"
       className="map"
+      aria-label="Illustrated Williamsburg map showing Farina e Fuoco near the Bedford Avenue L station"
     >
-      <g
-        transform="rotate(-25 250 170)"
-        stroke="currentColor"
-        strokeWidth="2"
-        fill="none"
-      >
-        {[0, 100, 200, 300, 400, 500].map((x) => (
-          <path key={x} d={`M${x} -150v650m20 0v-650`} />
-        ))}
-        {[0, 70, 140, 210, 280, 350].map((y) => (
+      <defs>
+        <pattern
+          id="blocks"
+          width="172"
+          height="86"
+          x="112"
+          y="170"
+          patternUnits="userSpaceOnUse"
+        >
           <rect
-            key={y}
-            x="-120"
-            y={y}
-            width="750"
-            height="23"
-            fill="var(--paper)"
+            x="16"
+            y="13"
+            width="140"
+            height="60"
+            rx="3"
+            fill="#e3e3ca"
+            stroke="currentColor"
+            strokeWidth="1.4"
           />
+          <path
+            d="M16 43H156M45 13V43M82 13V43M125 13V43M62 43V73M112 43V73"
+            stroke="currentColor"
+            opacity=".22"
+            fill="none"
+          />
+        </pattern>
+        <g
+          id="tree"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        >
+          <path d="M0 3C-17 4-9-17 0-18C10-17 16 4 0 3Z" fill="#9bb280" />
+          <path d="M0 9V-9M0 0l5-5M0-3l-4-4" />
+        </g>
+      </defs>
+      <g transform="rotate(-19 250 170)">
+        <rect x="-120" y="-120" width="740" height="600" fill="url(#blocks)" />
+        <rect
+          x="300"
+          y="183"
+          width="140"
+          height="60"
+          rx="3"
+          fill="#c5d3a9"
+          stroke="currentColor"
+          strokeWidth="1.4"
+        />
+        <path
+          d="M300 219Q365 190 397 243M350 205L386 183"
+          stroke="var(--paper)"
+          strokeWidth="5"
+          fill="none"
+        />
+        {[
+          [320, 207],
+          [340, 224],
+          [386, 212],
+          [418, 219],
+          [405, 207],
+        ].map(([x, y]) => (
+          <use key={x} href="#tree" x={x} y={y} />
         ))}
         <g
           fill="currentColor"
-          stroke="none"
           fontSize="14"
           fontWeight="850"
-          letterSpacing="2"
+          letterSpacing="1.4"
+          textAnchor="middle"
         >
-          <text x="20" y="156">
+          <text x="370" y="89">
+            N 8TH ST
+          </text>
+          <text x="370" y="175">
             N 7TH ST
           </text>
-          <text x="330" y="226">
+          <text x="198" y="261">
             N 6TH ST
           </text>
-          <text transform="translate(215 335) rotate(-90)">BEDFORD AVE</text>
+          <text transform="translate(117 83) rotate(-90)">BEDFORD AVE</text>
+          <text transform="translate(289 254) rotate(-90)">DRIGGS AVE</text>
         </g>
+        <path
+          d="M134 170H244"
+          stroke="var(--red)"
+          strokeLinecap="round"
+          strokeWidth="4"
+          strokeDasharray="2 9"
+        />
+        <circle
+          cx="112"
+          cy="170"
+          r="17"
+          fill="var(--green)"
+          stroke="var(--paper)"
+          strokeWidth="3"
+        />
+        <text
+          transform="translate(112 170) rotate(19)"
+          y="7"
+          fill="var(--paper)"
+          fontWeight="900"
+          fontSize="20"
+          textAnchor="middle"
+        >
+          L
+        </text>
       </g>
-      <path d="M270 184Q162 75 270 58Q378 75 270 184" fill="var(--red)" />
-      <circle cx="270" cy="110" r="39" fill="var(--paper)" />
-      <image href="./fire.svg" x="249" y="81" width="42" height="54" />
+      <g transform="translate(250 170)">
+        <ellipse rx="14" ry="4" fill="var(--green)" opacity=".28" />
+        <path
+          d="M0 0C-10-13-46-49-46-77a46 46 0 1 1 92 0C46-49 10-13 0 0Z"
+          fill="var(--red)"
+          stroke="var(--paper)"
+          strokeWidth="3"
+        />
+        <circle cy="-77" r="32" fill="var(--paper)" />
+        <image href="./fire.svg" x="-17" y="-100" width="34" height="44" />
+      </g>
     </svg>
   );
 }
