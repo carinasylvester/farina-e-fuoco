@@ -1,0 +1,28 @@
+{
+  "name": "farina-e-fuoco",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint src",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "lucide-react": "^0.522.0",
+    "@fontsource/anton": "^5",
+    "@fontsource-variable/dm-sans": "^5",
+    "@fontsource/lobster": "^5"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "~5.9.2",
+    "vite": "^7",
+    "eslint": "^9",
+    "typescript-eslint": "^8",
+    "@eslint/js": "^9"
+  }
+}
